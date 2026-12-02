@@ -2,21 +2,49 @@ let myMap = [
     {
         name: "front",
         opacity: 0.7,
-        bgColor: "blueviolet"
+        bgColor: "blueviolet", 
+        xPos: 200, 
+        yPos: 300,
+        zPos: 0, 
+        xRot: 0, 
+        width: 200, 
+        height: 200,
+        bgImage: "url('/3d/assets/bricks_red.jpg')",
+        bgSize: "200% 200%"
     }, 
     {
         name: "back",
         opacity: 0.7,
-        bgColor: "black"
+        bgColor: "black", 
+        xPos: 200, 
+        yPos: 300,
+        zPos: -200, 
+        xRot: 0, 
+        width: 200, 
+        height: 200,
+        bgImage: "url('/3d/assets/bricks_red.jpg')",
+        bgSize: "200% 200%"
     }, 
     {
         name: "top",
         opacity: 0.7, 
-        bgColor: "rgb(243, 26, 11)"
+        bgColor: "rgb(243, 26, 11)", 
+        xPos: 200, 
+        yPos: 200,
+        zPos: -100, 
+        xRot: 90, 
+        width: 200, 
+        height: 200
     }, 
     {
         name: "bottom",
         opacity: 0.7,
-        bgColor: "rgb(241, 198, 4)"
+        bgColor: "rgb(241, 198, 4)", 
+        xPos: 200, 
+        yPos: 400,
+        zPos: -100, 
+        xRot: 90, 
+        width: 200, 
+        height: 200
     }
 ];

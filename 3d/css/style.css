@@ -10,29 +10,3 @@
     height: inherit;
     transform-style: preserve-3d;
 }
-
-#front{
-    width: 200px;
-    height: 200px;
-    background-image: url("/3d/assets/bricks_red.jpg");
-    background-size: 200% 200%;
-    transform: translate3d(200px, 300px, 0px);
-}
-
-#back{
-    width: 200px;
-    height: 200px;
-    transform: translate3d(200px, 300px, -200px);
-}
-
-#top{
-    width: 200px;
-    height: 200px;
-    transform: translate3d(200px, 200px, -100px) rotateX(90deg);
-}
-
-#bottom{
-    width: 200px;
-    height: 200px;
-    transform: translate3d(200px, 400px, -100px) rotateX(90deg);
-}
