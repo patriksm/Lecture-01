@@ -1,32 +1,59 @@
 let world = document.getElementById("world");
 let myNewElement;
 
+function player(x, y, z, rx, ry, rz){
+    this.x = x;
+    this.y = y; 
+    this.z = z;
+    this.rx = rx;
+    this.ry = ry;
+    this.rz = rz;
+}
+
 drawWorld(myMap2);
 // drawWorld(myMap);
 
-let dz = 0, velZ = 0, dx = 0, velX = 0;
+let dz = 0, velZ = 0, dx = 0, velX = 0, velRy = 0;
+
+let pawn = new player(0, 0, 0, 0, 0, 0);
 
 document.addEventListener("keydown", (e) => {
-    // console.log(e.code);
+    console.log(e.code);
     if(e.code === "KeyW"){
-        velZ = 15;
+        velZ = 5;
     }
     if(e.code === "KeyS"){
-        velZ = -15;
+        velZ = -5;
     }
-    
+
+    if(e.code === "KeyD"){
+        velX = 5;
+    }
+    if(e.code === "KeyA"){
+        velX = -5;
+    }
+    if(e.code === "ArrowRight"){
+        velRy = 1;
+    }
+    if(e.code === "ArrowLeft"){
+        velRy = -1;
+    }
 });
 
 document.addEventListener("keyup", (e) => {
     velZ = 0;
+    velX = 0;
+    velRy = 0;
 });
 
 function update(){
-    dz += velZ;
-    world.style.transform = `translate3d(${0}px, ${0}px, ${0+dz}px)`;
+    pawn.z += velZ;
+    pawn.x += velX;
+    pawn.ry += velRy;
+    world.style.transform = `translate3d(${-pawn.x}px, ${pawn.y}px, ${pawn.z}px) rotateX(${pawn.rx}deg) rotateY(${pawn.ry}deg) rotateZ(${pawn.rz}deg)`;
 }
 
-game = setInterval(update, 100);
+game = setInterval(update, 10);
 
 function drawWorld(map) {
     for (i = 0; i < map.length; i++) {
