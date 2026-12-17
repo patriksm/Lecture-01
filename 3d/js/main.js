@@ -1,3 +1,5 @@
+const DEG = Math.PI / 180;
+
 let world = document.getElementById("world");
 let myNewElement;
 
@@ -27,10 +29,10 @@ document.addEventListener("keydown", (e) => {
     }
 
     if(e.code === "KeyD"){
-        velX = 5;
+        velX = -5;
     }
     if(e.code === "KeyA"){
-        velX = -5;
+        velX = +5;
     }
     if(e.code === "ArrowRight"){
         velRy = 1;
@@ -63,12 +65,14 @@ document.addEventListener("keyup", (e) => {
 });
 
 function update(){
-    pawn.z += velZ;
-    pawn.x += velX;
+    pawn.x += -(velX * Math.cos(pawn.ry * DEG) - velZ * Math.sin(pawn.ry * DEG));
+    pawn.z += velX * Math.sin(pawn.ry * DEG) + velZ * Math.cos(pawn.ry * DEG);
+    // pawn.z += velZ;
+    // pawn.x += velX;
     pawn.ry += velRy;
     world.style.transform = `translateZ(${600 - 0}px) 
-    rotateY(${pawn.ry}deg) rotateZ(${pawn.rz}deg)
-    translate3d(${-pawn.x}px, ${pawn.y}px, ${pawn.z}px) rotateX(${pawn.rx}deg)`;
+    rotateX(${pawn.rx}deg) rotateY(${pawn.ry}deg) rotateZ(${pawn.rz}deg)
+    translate3d(${-pawn.x}px, ${pawn.y}px, ${pawn.z}px)`;
 }
 
 game = setInterval(update, 10);
