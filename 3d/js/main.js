@@ -2,7 +2,7 @@ let world = document.getElementById("world");
 let myNewElement;
 
 drawWorld(myMap2);
-drawWorld(myMap);
+// drawWorld(myMap);
 
 function drawWorld(map) {
     for (i = 0; i < map.length; i++) {
@@ -17,7 +17,17 @@ function drawWorld(map) {
             myNewElement.style.backgroundImage = map[i].bgImage;
             myNewElement.style.backgroundSize = map[i].bgSize;
         }
-        myNewElement.style.transform = `translate3d(${map[i].xPos}px, ${map[i].yPos}px, ${map[i].zPos}px) rotateX(${map[i].xRot}deg)`;
+        myNewElement.style.transform = `
+        translate3d(${
+            map[i].xPos + world.getBoundingClientRect().width / 2 - map[i].width / 2
+        }px, ${
+            map[i].yPos
+        }px, ${
+            map[i].zPos
+        }px) 
+        rotateX(${
+            map[i].xRot
+        }deg)`;
         world.appendChild(myNewElement);
     }
 }
