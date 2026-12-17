@@ -18,7 +18,7 @@ let dz = 0, velZ = 0, dx = 0, velX = 0, velRy = 0;
 let pawn = new player(0, 0, 0, 0, 0, 0);
 
 document.addEventListener("keydown", (e) => {
-    console.log(e.code);
+    // console.log(e.code);
     if(e.code === "KeyW"){
         velZ = 5;
     }
@@ -41,16 +41,34 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("keyup", (e) => {
-    velZ = 0;
-    velX = 0;
-    velRy = 0;
+    if(e.code === "KeyW"){
+        velZ = 0;
+    }
+    if(e.code === "KeyS"){
+        velZ = 0;
+    }
+
+    if(e.code === "KeyD"){
+        velX = 0;
+    }
+    if(e.code === "KeyA"){
+        velX = 0;
+    }
+    if(e.code === "ArrowRight"){
+        velRy = 0;
+    }
+    if(e.code === "ArrowLeft"){
+        velRy = 0;
+    }
 });
 
 function update(){
     pawn.z += velZ;
     pawn.x += velX;
     pawn.ry += velRy;
-    world.style.transform = `translate3d(${-pawn.x}px, ${pawn.y}px, ${pawn.z}px) rotateX(${pawn.rx}deg) rotateY(${pawn.ry}deg) rotateZ(${pawn.rz}deg)`;
+    world.style.transform = `translateZ(${600 - 0}px) 
+    rotateY(${pawn.ry}deg) rotateZ(${pawn.rz}deg)
+    translate3d(${-pawn.x}px, ${pawn.y}px, ${pawn.z}px) rotateX(${pawn.rx}deg)`;
 }
 
 game = setInterval(update, 10);
