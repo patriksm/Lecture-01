@@ -55,10 +55,12 @@ myMap2 = [
         opacity: 1,
         bgColor: "rgba(9, 134, 5, 1)", 
         xPos: 0, 
-        yPos: 0,
+        yPos: 100,
         zPos: 0, 
-        xRot: 0, 
-        width: 200, 
-        height: 200
+        xRot: 90, 
+        width: 2000, 
+        height: 2000,
+        bgImage: "url('/3d/assets/sandy_floor.jpg')",
+        bgSize: "5% 5%"
     }
 ];

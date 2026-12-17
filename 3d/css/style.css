@@ -3,6 +3,7 @@
     height: 800px;
     border: 2px skyblue solid;
     perspective: 600px;
+    overflow: hidden;
 }
 
 #world {

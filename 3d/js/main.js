@@ -21,13 +21,15 @@ function drawWorld(map) {
         translate3d(${
             map[i].xPos + world.getBoundingClientRect().width / 2 - map[i].width / 2
         }px, ${
-            map[i].yPos
+            map[i].yPos + world.getBoundingClientRect().height / 2 - map[i].height / 2
         }px, ${
             map[i].zPos
         }px) 
+
         rotateX(${
             map[i].xRot
-        }deg)`;
+        }deg)
+        `;
         world.appendChild(myNewElement);
     }
 }
