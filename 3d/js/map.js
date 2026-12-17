@@ -48,3 +48,17 @@ let myMap = [
         height: 200
     }
 ];
+
+myMap2 = [
+    {
+        name: "wall",
+        opacity: 1,
+        bgColor: "rgba(9, 134, 5, 1)", 
+        xPos: 0, 
+        yPos: 0,
+        zPos: 0, 
+        xRot: 0, 
+        width: 200, 
+        height: 200
+    }
+];
