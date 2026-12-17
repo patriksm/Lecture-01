@@ -4,10 +4,17 @@ let myNewElement;
 drawWorld(myMap2);
 // drawWorld(myMap);
 
-let dz = 0, velZ = 0;
+let dz = 0, velZ = 0, dx = 0, velX = 0;
 
 document.addEventListener("keydown", (e) => {
-    velZ = 15;
+    // console.log(e.code);
+    if(e.code === "KeyW"){
+        velZ = 15;
+    }
+    if(e.code === "KeyS"){
+        velZ = -15;
+    }
+    
 });
 
 document.addEventListener("keyup", (e) => {
