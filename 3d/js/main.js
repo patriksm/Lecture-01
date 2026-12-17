@@ -4,6 +4,23 @@ let myNewElement;
 drawWorld(myMap2);
 // drawWorld(myMap);
 
+let dz = 0, velZ = 0;
+
+document.addEventListener("keydown", (e) => {
+    velZ = 15;
+});
+
+document.addEventListener("keyup", (e) => {
+    velZ = 0;
+});
+
+function update(){
+    dz += velZ;
+    world.style.transform = `translate3d(${0}px, ${0}px, ${0+dz}px)`;
+}
+
+game = setInterval(update, 100);
+
 function drawWorld(map) {
     for (i = 0; i < map.length; i++) {
         myNewElement = document.createElement("div");
@@ -28,6 +45,14 @@ function drawWorld(map) {
 
         rotateX(${
             map[i].xRot
+        }deg)
+
+        rotateY(${
+            map[i].yRot
+        }deg)
+
+        rotateZ(${
+            map[i].zRot
         }deg)
         `;
         world.appendChild(myNewElement);

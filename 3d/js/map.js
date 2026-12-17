@@ -51,16 +51,33 @@ let myMap = [
 
 myMap2 = [
     {
-        name: "wall",
+        name: "floor",
         opacity: 1,
         bgColor: "rgba(9, 134, 5, 1)", 
         xPos: 0, 
         yPos: 100,
         zPos: 0, 
         xRot: 90, 
+        yRot: 0, 
+        zRot: 0, 
         width: 2000, 
         height: 2000,
         bgImage: "url('/3d/assets/sandy_floor.jpg')",
         bgSize: "5% 5%"
+    }, 
+    {
+        name: "wall_front",
+        opacity: 1,
+        bgColor: "rgba(9, 134, 5, 1)", 
+        xPos: 0, 
+        yPos: 0,
+        zPos: -1000, 
+        xRot: 0, 
+        yRot: 0, 
+        zRot: 0, 
+        width: 2000, 
+        height: 200,
+        bgImage: "url('/3d/assets/bricks_red.jpg')",
+        bgSize: "50% 300%"
     }
 ];
